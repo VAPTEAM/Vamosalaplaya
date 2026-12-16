@@ -13,17 +13,14 @@
         android:layout_width="136dp"
         android:layout_height="44dp"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="66dp"
-        android:layout_marginEnd="259dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginTop="2dp"
         android:text="@string/tu_perfil"
         android:textColor="#FFFFFF"
         android:textSize="30sp"
         app:layout_constraintBottom_toTopOf="@+id/TVUsuario"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintEnd_toStartOf="@+id/imageView"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@+id/IBAtrasPerf" />
 
     <ImageView
         android:id="@+id/imageView"
@@ -63,7 +60,6 @@
         android:layout_width="280dp"
         android:layout_height="35dp"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="31dp"
         android:layout_marginEnd="115dp"
         android:background="@drawable/fondo_text_view"
         android:paddingStart="16dp"
