@@ -20,7 +20,7 @@
         app:layout_constraintBottom_toTopOf="@+id/TVUsuario"
         app:layout_constraintEnd_toStartOf="@+id/imageView"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/IBAtrasPerf" />
+        app:layout_constraintTop_toBottomOf="@+id/btn_atras_ajustes" />
 
     <ImageView
         android:id="@+id/imageView"
@@ -111,7 +111,7 @@
         app:layout_constraintTop_toBottomOf="@+id/TVEmail" />
 
     <ImageButton
-        android:id="@+id/IBAtrasPerf"
+        android:id="@+id/btn_atras_ajustes"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_marginStart="16dp"

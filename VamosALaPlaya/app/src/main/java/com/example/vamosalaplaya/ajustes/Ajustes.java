@@ -1,13 +1,18 @@
 package com.example.vamosalaplaya.ajustes;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.vamosalaplaya.MainActivity;
 import com.example.vamosalaplaya.R;
 
 public class Ajustes extends AppCompatActivity {
@@ -21,6 +26,87 @@ public class Ajustes extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        /*Declaración de botones*/
+        ImageButton btn_Atras_Main = findViewById(R.id.btn_Atras_Main);
+        Button Btn_cambio_perfil= findViewById(R.id.Btn_cambio_perfil);
+        Button Btn_cambio_tema= findViewById(R.id.Btn_cambio_tema);
+        Button Btn_cambio_idioma= findViewById(R.id.Btn_cambio_idioma);
+        Button Btn_cambio_pass= findViewById(R.id.Btn_cambio_pass);
+        Button Btn_cerrar_sesion= findViewById(R.id.Btn_cerrar_sesion);
+        Button Btn_eliminar_cuenta= findViewById(R.id.Btn_eliminar_cuenta);
+
+
+        btn_Atras_Main.setOnClickListener(v ->{
+            Intent itent_Main= new Intent(Ajustes.this, MainActivity.class);
+            startActivity(itent_Main);
+        });
+
+        Btn_cambio_perfil.setOnClickListener(v ->{
+            Intent intentPerfil= new Intent(Ajustes.this, perfilActivity.class);
+            startActivity(intentPerfil);
+        });
+
+        /*Botones cuya funcionalidad está por implementar. Borrar la parte indicada*/
+        Btn_cambio_tema.setOnClickListener(v-> {
+
+            /*Borra esto cuando se implemente la funcionalidad*/
+            new AlertDialog.Builder(Ajustes.this)
+                    .setTitle("Alerta")
+                    .setMessage("Funcionalidad por implementar. Disculpa las molestias")
+                    .setPositiveButton("Aceptar", (dialog, which)->{
+                        dialog.dismiss();
+                    })
+                    .show();
+        });
+
+        Btn_cambio_idioma.setOnClickListener(v-> {
+
+            /*Borra esto cuando se implemente la funcionalidad*/
+            new AlertDialog.Builder(Ajustes.this)
+                    .setTitle("Alerta")
+                    .setMessage("Funcionalidad por implementar. Disculpa las molestias")
+                    .setPositiveButton("Aceptar", (dialog, which)->{
+                        dialog.dismiss();
+                    })
+                    .show();
+        });
+
+        Btn_cambio_pass.setOnClickListener(v-> {
+
+            /*Borra esto cuando se implemente la funcionalidad*/
+            new AlertDialog.Builder(Ajustes.this)
+                    .setTitle("Alerta")
+                    .setMessage("Funcionalidad por implementar. Disculpa las molestias")
+                    .setPositiveButton("Aceptar", (dialog, which)->{
+                        dialog.dismiss();
+                    })
+                    .show();
+        });
+
+        Btn_cerrar_sesion.setOnClickListener(v-> {
+
+            /*Borra esto cuando se implemente la funcionalidad*/
+            new AlertDialog.Builder(Ajustes.this)
+                    .setTitle("Alerta")
+                    .setMessage("Funcionalidad por implementar. Disculpa las molestias")
+                    .setPositiveButton("Aceptar", (dialog, which)->{
+                        dialog.dismiss();
+                    })
+                    .show();
+        });
+
+        Btn_eliminar_cuenta.setOnClickListener(v-> {
+
+            /*Borra esto cuando se implemente la funcionalidad*/
+            new AlertDialog.Builder(Ajustes.this)
+                    .setTitle("Alerta")
+                    .setMessage("Funcionalidad por implementar. Disculpa las molestias")
+                    .setPositiveButton("Aceptar", (dialog, which)->{
+                        dialog.dismiss();
+                    })
+                    .show();
         });
     }
 }

@@ -1,6 +1,8 @@
 package com.example.vamosalaplaya.ajustes;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,6 +23,14 @@ public class perfilActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        ImageButton btn_atras_ajustes= findViewById(R.id.btn_atras_ajustes);
+
+
+        btn_atras_ajustes.setOnClickListener(v->{
+            Intent ajustesBackIntent= new Intent(perfilActivity.this, Ajustes.class);
+            startActivity(ajustesBackIntent);
         });
     }
 }
