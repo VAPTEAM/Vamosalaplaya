@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.ajustes;
+package com.example.vamosalaplaya.features.ajustes;
 
 import android.content.Intent;
 import android.os.Bundle;
