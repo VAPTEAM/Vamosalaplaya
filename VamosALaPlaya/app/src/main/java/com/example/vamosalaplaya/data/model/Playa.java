@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.models;
+package com.example.vamosalaplaya.data.model;
 
 public class Playa {
 

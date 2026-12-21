@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.utils;
+package com.example.vamosalaplaya.data.repository;
 
 import android.content.Context;
 import android.content.SharedPreferences;

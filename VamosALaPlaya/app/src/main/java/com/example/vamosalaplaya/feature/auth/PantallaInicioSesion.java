@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya;
+package com.example.vamosalaplaya.feature.auth;
 
 import android.content.Context;
 import android.content.Intent;

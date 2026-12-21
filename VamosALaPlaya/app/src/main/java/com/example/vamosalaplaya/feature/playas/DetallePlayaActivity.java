@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.Menu;
+package com.example.vamosalaplaya.feature.playas;
 
 import android.content.Intent;
 import android.os.Bundle;

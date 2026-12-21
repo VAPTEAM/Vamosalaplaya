@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.utils.network;
+package com.example.vamosalaplaya.core.network;
 
 import android.app.Activity;
 import android.util.Log;

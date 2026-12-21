@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.adapters;
+package com.example.vamosalaplaya.feature.playas;
 
 import android.view.LayoutInflater;
 import android.view.View;
