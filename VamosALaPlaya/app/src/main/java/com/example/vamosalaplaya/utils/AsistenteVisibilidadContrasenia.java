@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya;
+package com.example.vamosalaplaya.utils;
 
 import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
