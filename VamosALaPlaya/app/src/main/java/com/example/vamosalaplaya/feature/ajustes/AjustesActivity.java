@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.ajustes;
+package com.example.vamosalaplaya.feature.ajustes;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,11 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.vamosalaplaya.MainActivity;
 import com.example.vamosalaplaya.R;
-import com.example.vamosalaplaya.utils.MainPlayasActivity;
+import com.example.vamosalaplaya.feature.playas.MainPlayasActivity;
 
-public class Ajustes extends AppCompatActivity {
+public class AjustesActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,12 +39,12 @@ public class Ajustes extends AppCompatActivity {
 
 
         btn_Atras_Main.setOnClickListener(v ->{
-            Intent itent_Main= new Intent(Ajustes.this, MainPlayasActivity.class);
+            Intent itent_Main= new Intent(AjustesActivity.this, MainPlayasActivity.class);
             startActivity(itent_Main);
         });
 
         Btn_cambio_perfil.setOnClickListener(v ->{
-            Intent intentPerfil= new Intent(Ajustes.this, perfilActivity.class);
+            Intent intentPerfil= new Intent(AjustesActivity.this, PerfilActivity.class);
             startActivity(intentPerfil);
         });
 
@@ -53,7 +52,7 @@ public class Ajustes extends AppCompatActivity {
         Btn_cambio_tema.setOnClickListener(v-> {
 
             /*Borra esto cuando se implemente la funcionalidad*/
-            new AlertDialog.Builder(Ajustes.this)
+            new AlertDialog.Builder(AjustesActivity.this)
                     .setTitle("Alerta")
                     .setMessage("Funcionalidad por implementar. Disculpa las molestias")
                     .setPositiveButton("Aceptar", (dialog, which)->{
@@ -65,7 +64,7 @@ public class Ajustes extends AppCompatActivity {
         Btn_cambio_idioma.setOnClickListener(v-> {
 
             /*Borra esto cuando se implemente la funcionalidad*/
-            new AlertDialog.Builder(Ajustes.this)
+            new AlertDialog.Builder(AjustesActivity.this)
                     .setTitle("Alerta")
                     .setMessage("Funcionalidad por implementar. Disculpa las molestias")
                     .setPositiveButton("Aceptar", (dialog, which)->{
@@ -77,7 +76,7 @@ public class Ajustes extends AppCompatActivity {
         Btn_cambio_pass.setOnClickListener(v-> {
 
             /*Borra esto cuando se implemente la funcionalidad*/
-            new AlertDialog.Builder(Ajustes.this)
+            new AlertDialog.Builder(AjustesActivity.this)
                     .setTitle("Alerta")
                     .setMessage("Funcionalidad por implementar. Disculpa las molestias")
                     .setPositiveButton("Aceptar", (dialog, which)->{
@@ -89,7 +88,7 @@ public class Ajustes extends AppCompatActivity {
         Btn_cerrar_sesion.setOnClickListener(v-> {
 
             /*Borra esto cuando se implemente la funcionalidad*/
-            new AlertDialog.Builder(Ajustes.this)
+            new AlertDialog.Builder(AjustesActivity.this)
                     .setTitle("Alerta")
                     .setMessage("Funcionalidad por implementar. Disculpa las molestias")
                     .setPositiveButton("Aceptar", (dialog, which)->{
@@ -101,7 +100,7 @@ public class Ajustes extends AppCompatActivity {
         Btn_eliminar_cuenta.setOnClickListener(v-> {
 
             /*Borra esto cuando se implemente la funcionalidad*/
-            new AlertDialog.Builder(Ajustes.this)
+            new AlertDialog.Builder(AjustesActivity.this)
                     .setTitle("Alerta")
                     .setMessage("Funcionalidad por implementar. Disculpa las molestias")
                     .setPositiveButton("Aceptar", (dialog, which)->{

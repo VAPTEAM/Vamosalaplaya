@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Archivo de manifiesto de Android: define permisos, configuración global y componentes de la app -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -20,43 +21,43 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
         <activity
-            android:name="com.example.vamosalaplaya.Menu.DetallePlayaActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.example.vamosalaplaya.Menu.FavoritosActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ajustes.Ajustes"
+            android:name=".feature.auth.PantallaInicioSesion"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".ajustes.perfilActivity"
+            android:name=".feature.auth.PantallaCrearCuenta"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".PantallaInicioSesion"
+            android:name=".feature.playas.MainPlayasActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".PantallaCrearCuenta"
+            android:name=".feature.playas.DetallePlayaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".utils.MainPlayasActivity"
+            android:name=".feature.favoritos.FavoritosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".feature.ajustes.AjustesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".feature.ajustes.PerfilActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
-
 </manifest>

@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.adapters;
+package com.example.vamosalaplaya.feature.playas;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.example.vamosalaplaya.R;
-import com.example.vamosalaplaya.models.Playa;
+import com.example.vamosalaplaya.data.model.Playa;
 import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;

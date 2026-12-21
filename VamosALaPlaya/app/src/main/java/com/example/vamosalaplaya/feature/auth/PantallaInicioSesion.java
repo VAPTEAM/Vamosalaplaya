@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya;
+package com.example.vamosalaplaya.feature.auth;
 
 import android.content.Context;
 import android.content.Intent;
@@ -13,7 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
-import com.example.vamosalaplaya.utils.MainPlayasActivity;
+import com.example.vamosalaplaya.feature.playas.MainPlayasActivity;
 
 public class PantallaInicioSesion extends AppCompatActivity {
 

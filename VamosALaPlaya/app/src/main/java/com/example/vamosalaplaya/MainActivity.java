@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.vamosalaplaya.ajustes.Ajustes;
+import com.example.vamosalaplaya.feature.auth.PantallaInicioSesion;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -68,10 +68,6 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
-
-
-
     }
 
     @Override

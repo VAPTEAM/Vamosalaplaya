@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.Menu;
+package com.example.vamosalaplaya.feature.favoritos;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,12 +11,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.vamosalaplaya.Menu.DetallePlayaActivity;
 import com.example.vamosalaplaya.R;
-import com.example.vamosalaplaya.adapters.PlayaAdapter;
-import com.example.vamosalaplaya.models.Playa;
-import com.example.vamosalaplaya.utils.FavoritosManager;
-import com.example.vamosalaplaya.utils.network.SupabaseHelper;
+import com.example.vamosalaplaya.core.network.SupabaseHelper;
+import com.example.vamosalaplaya.data.model.Playa;
+import com.example.vamosalaplaya.data.repository.FavoritosManager;
+import com.example.vamosalaplaya.feature.playas.DetallePlayaActivity;
+import com.example.vamosalaplaya.feature.playas.PlayaAdapter;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -81,7 +81,7 @@ public class FavoritosActivity extends AppCompatActivity {
             return;
         }
 
-        SupabaseHelper.fetchRows(this, "playas", new SupabaseHelper.DataCallback() {
+        SupabaseHelper.fetchRows(this, "playa", new SupabaseHelper.DataCallback() {
             @Override
             public void onSuccess(String jsonResponse) {
                 List<Playa> filtradas = parsearYFiltrarFavoritas(jsonResponse, idsFavoritos);

@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.utils.network;
+package com.example.vamosalaplaya.core.network;
 
 import com.example.vamosalaplaya.BuildConfig;
 import okhttp3.OkHttpClient;

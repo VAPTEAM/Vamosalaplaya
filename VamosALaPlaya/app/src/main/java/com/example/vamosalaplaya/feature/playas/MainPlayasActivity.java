@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.utils;
+package com.example.vamosalaplaya.feature.playas;
 
 import android.content.Context;
 import android.content.Intent;
@@ -7,10 +7,8 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
-import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,12 +17,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.vamosalaplaya.Menu.DetallePlayaActivity;
 import com.example.vamosalaplaya.R;
-import com.example.vamosalaplaya.adapters.PlayaAdapter;
-import com.example.vamosalaplaya.ajustes.Ajustes;
-import com.example.vamosalaplaya.models.Playa;
-import com.example.vamosalaplaya.utils.network.SupabaseHelper;
+import com.example.vamosalaplaya.core.network.SupabaseHelper;
+import com.example.vamosalaplaya.data.model.Playa;
+import com.example.vamosalaplaya.data.repository.FavoritosManager;
+import com.example.vamosalaplaya.feature.ajustes.AjustesActivity;
+import com.example.vamosalaplaya.feature.ajustes.PerfilActivity;
+import com.example.vamosalaplaya.feature.playas.DetallePlayaActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -35,7 +34,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import com.example.vamosalaplaya.ajustes.perfilActivity;
 
 public class MainPlayasActivity extends AppCompatActivity {
 
@@ -228,23 +226,16 @@ public class MainPlayasActivity extends AppCompatActivity {
         });
     }
 
-    private void salirDeFavoritos() {
-        soloFavoritos = false;
-        actualizarEstadoVistaFavoritos();
-        aplicarFiltros();
-    }
-
     private static final int COLOR_AZUL_CELESTE_SUAVE = Color.parseColor("#7DD3FC");
-    private ImageButton btnVolverFavoritos;
     /**
      * Configura la acción al pulsar el botón de Ajustes en la barra inferior,
-     * abriendo la pantalla {@link Ajustes} mediante un {@link Intent}.
+     * abriendo la pantalla {@link AjustesActivity} mediante un {@link Intent}.
      */
     private void configurarAjustes() {
         TextView btnIrAjustes = findViewById(R.id.btnIrAjustes);
         if (btnIrAjustes != null) {
             btnIrAjustes.setOnClickListener(v -> {
-                Intent intent = new Intent(MainPlayasActivity.this, Ajustes.class);
+                Intent intent = new Intent(MainPlayasActivity.this, AjustesActivity.class);
                 startActivity(intent);
             });
         }
@@ -255,7 +246,7 @@ public class MainPlayasActivity extends AppCompatActivity {
         ImageView ivPerfil = findViewById(R.id.ivPerfil);
         if (ivPerfil != null) {
             ivPerfil.setOnClickListener(v -> {
-                Intent intent = new Intent(MainPlayasActivity.this, perfilActivity.class);
+                Intent intent = new Intent(MainPlayasActivity.this, PerfilActivity.class);
                 startActivity(intent);
             });
         }
