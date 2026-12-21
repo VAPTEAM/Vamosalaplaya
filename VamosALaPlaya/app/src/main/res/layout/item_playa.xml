@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_card_sombra_izq">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardPlaya"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="0dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="@color/selector_tarjeta_hover"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#E5E7EB"
+        app:strokeWidth="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clItemPlaya"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/ivPlaya"
+                android:layout_width="110dp"
+                android:layout_height="84dp"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerCrop"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@android:drawable/ic_menu_mapmode" />
+
+            <TextView
+                android:id="@+id/tvNombrePlaya"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Postiguet"
+                android:textColor="#0B314F"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/ivFlecha"
+                app:layout_constraintStart_toEndOf="@+id/ivPlaya"
+                app:layout_constraintTop_toTopOf="@+id/ivPlaya" />
+
+            <ImageView
+                android:id="@+id/ivUbicacion"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginTop="6dp"
+                android:contentDescription="@null"
+                app:layout_constraintStart_toStartOf="@+id/tvNombrePlaya"
+                app:layout_constraintTop_toBottomOf="@+id/tvNombrePlaya"
+                app:srcCompat="@drawable/location"
+                app:tint="#0B314F" />
+
+            <TextView
+                android:id="@+id/tvUbicacion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Alicante"
+                android:textColor="#838383"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@+id/ivUbicacion"
+                app:layout_constraintEnd_toStartOf="@+id/ivFlecha"
+                app:layout_constraintStart_toEndOf="@+id/ivUbicacion"
+                app:layout_constraintTop_toTopOf="@+id/ivUbicacion" />
+
+            <ImageView
+                android:id="@+id/ivFlecha"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@null"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/arrow"
+                app:tint="#0B314F" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

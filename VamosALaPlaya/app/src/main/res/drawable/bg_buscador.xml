@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="#0B314F" />
+
+    <!-- Radio de las esquinas: súbelo (ej. 22dp) si lo quieres tipo píldora -->
+    <corners android:radius="16dp" />
+
+    <!-- Opcional: borde fino si quieres resaltarlo -->
+    <stroke
+        android:width="1dp"
+        android:color="#1E4E75" />
+
+    <!-- Espacio interior para que el texto y la lupa no peguen al borde -->
+    <padding
+        android:bottom="10dp"
+        android:left="14dp"
+        android:right="14dp"
+        android:top="10dp" />
+</shape>

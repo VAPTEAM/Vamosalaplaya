@@ -1,5 +1,19 @@
 <resources>
     <string name="app_name">VamosALaPlaya</string>
+    <string name="Ajustes">Ajustes</string>
+    <string name="modificar_perfil">Modificar Perfil</string>
+    <string name="cambiar_tema">Cambiar Tema</string>
+    <string name="cambiar_idioma">Cambiar Idioma</string>
+    <string name="cambiar_contrase_a">Cambiar Contraseña</string>
+    <string name="cerrar_sesion">Cerrar Sesión</string>
+    <string name="eliminar_cuenta">Eliminar Cuenta</string>
+    <string name="volver_a_la_pantalla_anterior">volver a la pantalla anterior</string>
+    <string name="tu_perfil">Tu perfil</string>
+    <string name="nombre_de_usuario_aqu">Nombre de usuario aquí</string>
+    <string name="nombre_usuario">Nombre Usuario</string>
+    <string name="correo_electr_nico">Correo electrónico</string>
+    <string name="ejemplo_email">ejemplo@ejemplo.com</string>
+    <string name="sustituir_por_boton">icono para sustituir por boton</string>
     <string name="logo_sombrilla">Logo sombrilla</string>
     <string name="vamos_a_la_playa">VAMOS A LA PLAYA</string>
     <string name="vista_de_cala_mediterr_nea">Vista de cala mediterránea</string>
