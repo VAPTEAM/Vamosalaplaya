@@ -69,12 +69,9 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        Button btn_Ajustes = findViewById(R.id.btn_Ajustes);
 
-        btn_Ajustes.setOnClickListener(v -> {
-            Intent ajustesItent= new Intent(MainActivity.this, Ajustes.class);
-            startActivity(ajustesItent);
-        });
+
+
     }
 
     @Override

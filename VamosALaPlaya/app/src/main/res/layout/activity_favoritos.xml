@@ -33,7 +33,7 @@
         app:layout_constraintBottom_toBottomOf="@id/tvTituloFavoritos"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/tvTituloFavoritos"
-        app:srcCompat="@drawable/ic_flecha_atras" />
+        app:srcCompat="@drawable/ic_flecha_atras2" />
 
     <TextView
         android:id="@+id/tvFavoritosVacio"

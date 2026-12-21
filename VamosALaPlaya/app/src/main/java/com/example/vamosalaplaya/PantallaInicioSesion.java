@@ -13,6 +13,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
+import com.example.vamosalaplaya.utils.MainPlayasActivity;
+
 public class PantallaInicioSesion extends AppCompatActivity {
 
     // Constantes para SharedPreferences. Estas constantes servirán para identificar las preferencias de inicio de sesión.
