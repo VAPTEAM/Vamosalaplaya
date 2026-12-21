@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Al tener el ratón encima -->
+    <item android:color="#EEF6FF" android:state_hovered="true" />
+    <!-- Al pulsar/tocar -->
+    <item android:color="#E2EFFD" android:state_pressed="true" />
+    <!-- Color normal (al quitar el ratón vuelve aquí) -->
+    <item android:color="@android:color/white" />
+</selector>

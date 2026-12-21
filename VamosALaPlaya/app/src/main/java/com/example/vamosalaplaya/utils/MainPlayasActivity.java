@@ -1,0 +1,303 @@
+package com.example.vamosalaplaya.utils;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.Log;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.vamosalaplaya.Menu.DetallePlayaActivity;
+import com.example.vamosalaplaya.R;
+import com.example.vamosalaplaya.adapters.PlayaAdapter;
+import com.example.vamosalaplaya.models.Playa;
+import com.example.vamosalaplaya.utils.network.SupabaseHelper;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public class MainPlayasActivity extends AppCompatActivity {
+
+    private static final String TAG = "SupabasePlayas";
+
+    private final List<Playa> listaCompletaPlayas = new ArrayList<>();
+    private PlayaAdapter adaptador;
+    private FavoritosManager favoritosManager;
+    private EditText etBuscarPlayas;
+    private TextView tvTituloDescubre;
+    private TextView btnIrFavoritos;
+    private boolean soloFavoritos = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main_playas);
+
+        // Implementado para gestionar el estado local de playas favoritas entre pantallas
+        favoritosManager = new FavoritosManager(this);
+
+        RecyclerView rvPlayas = findViewById(R.id.rvPlayas);
+        rvPlayas.setLayoutManager(new LinearLayoutManager(this));
+
+        etBuscarPlayas = findViewById(R.id.etBuscarPlayas);
+        tvTituloDescubre = findViewById(R.id.tvTituloDescubre);
+        btnIrFavoritos = findViewById(R.id.btnIrFavoritos);
+
+        // Implementado para abrir el detalle de la playa seleccionada al pulsar una fila
+        this.adaptador = new PlayaAdapter(new ArrayList<>(), this::abrirDetallePlaya);
+        rvPlayas.setAdapter(this.adaptador);
+
+        prepararAperturaTeclado();
+        configurarBuscador();
+        configurarFavoritos();
+        cargarPlayasDesdeSupabase();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Implementado para refrescar favoritos y filtros al volver desde otras pantallas
+        if (!listaCompletaPlayas.isEmpty()) {
+            sincronizarFavoritosEnMemoria();
+            aplicarFiltros();
+        }
+    }
+
+    private void abrirDetallePlaya(Playa playa) {
+        if (playa == null) return;
+        // Modificado para comprobar en Logcat si el clic en la tarjeta llega a lanzar el Intent
+        Log.d(TAG, "Abriendo detalle para playa: " + playa.getNombre());
+
+        // Implementado para enviar los datos básicos de la playa a DetallePlayaActivity
+        Intent intent = new Intent(this, DetallePlayaActivity.class);
+        intent.putExtra(DetallePlayaActivity.EXTRA_ID, playa.getId());
+        intent.putExtra(DetallePlayaActivity.EXTRA_NOMBRE, playa.getNombre());
+        intent.putExtra(DetallePlayaActivity.EXTRA_UBICACION, playa.getUbicacion());
+        intent.putExtra(DetallePlayaActivity.EXTRA_IMAGEN_RES, playa.getImagenResId());
+        intent.putExtra(DetallePlayaActivity.EXTRA_BANDERA, playa.getEstadoBandera());
+        intent.putExtra(DetallePlayaActivity.EXTRA_TEMPERATURA, playa.getTemperatura());
+        intent.putExtra(DetallePlayaActivity.EXTRA_VIENTO, playa.getViento());
+        intent.putExtra(DetallePlayaActivity.EXTRA_LLUVIA, playa.getProbabilidadLluvia());
+        startActivity(intent);
+    }
+
+    private void cargarPlayasDesdeSupabase() {
+        // Implementado para obtener el listado de playas desde la tabla public.playa
+        SupabaseHelper.fetchRows(this, "playa", new SupabaseHelper.DataCallback() {
+            @Override
+            public void onSuccess(String jsonResponse) {
+                List<Playa> playasParseadas = parsearPlayasJson(jsonResponse);
+                runOnUiThread(() -> {
+                    listaCompletaPlayas.clear();
+                    listaCompletaPlayas.addAll(playasParseadas);
+                    aplicarFiltros();
+                });
+            }
+
+            @Override
+            public void onError(String errorMessage) {
+                Log.e(TAG, "Error al cargar playas: " + errorMessage);
+                runOnUiThread(() -> Toast.makeText(
+                        MainPlayasActivity.this,
+                        "No se pudieron cargar las playas",
+                        Toast.LENGTH_SHORT
+                ).show());
+            }
+        });
+    }
+
+    private List<Playa> parsearPlayasJson(String jsonResponse) {
+        List<Playa> resultado = new ArrayList<>();
+        if (jsonResponse == null || jsonResponse.trim().isEmpty()) {
+            return resultado;
+        }
+
+        try {
+            JSONArray array = new JSONArray(jsonResponse);
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject obj = array.optJSONObject(i);
+                if (obj == null) continue;
+
+                // Implementado para mapear las columnas reales de public.playa al modelo Playa
+                String id = obj.optString("id_playa", String.valueOf(i + 1));
+                String nombre = obj.optString("nombre", "");
+                String ubicacion = obj.optString("ubicacion", "");
+                String bandera = obj.optString("estado_bandera", "Verde");
+                String temperatura = "-";
+                String viento = "-";
+                String lluvia = "-";
+                boolean favorita = favoritosManager != null && favoritosManager.esFavorita(id);
+
+                int imagenRes = R.drawable.postiguet;
+
+                resultado.add(new Playa(
+                        id,
+                        nombre,
+                        ubicacion,
+                        imagenRes,
+                        bandera,
+                        temperatura,
+                        viento,
+                        lluvia,
+                        favorita
+                ));
+            }
+        } catch (JSONException e) {
+            Log.e(TAG, "Error al parsear JSON de playa", e);
+        }
+
+        return resultado;
+    }
+
+    private void sincronizarFavoritosEnMemoria() {
+        if (favoritosManager == null) return;
+        for (Playa playa : listaCompletaPlayas) {
+            playa.setEsFavorita(favoritosManager.esFavorita(playa.getId()));
+        }
+    }
+
+    private void prepararAperturaTeclado() {
+        if (etBuscarPlayas == null) return;
+        etBuscarPlayas.setOnClickListener(v -> {
+            etBuscarPlayas.requestFocus();
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.showSoftInput(etBuscarPlayas, InputMethodManager.SHOW_IMPLICIT);
+            }
+        });
+    }
+
+    private void configurarBuscador() {
+        if (etBuscarPlayas == null) return;
+        // Implementado para filtrar la lista en tiempo real al escribir en el buscador
+        etBuscarPlayas.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                aplicarFiltros();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    private void configurarFavoritos() {
+        if (btnIrFavoritos == null) return;
+        // Implementado para alternar entre todas las playas y solo las favoritas
+        btnIrFavoritos.setOnClickListener(v -> {
+            soloFavoritos = !soloFavoritos;
+            actualizarEstadoVistaFavoritos();
+            aplicarFiltros();
+        });
+    }
+
+    private void salirDeFavoritos() {
+        soloFavoritos = false;
+        actualizarEstadoVistaFavoritos();
+        aplicarFiltros();
+    }
+
+    private static final int COLOR_AZUL_CELESTE_SUAVE = Color.parseColor("#7DD3FC");
+    private ImageButton btnVolverFavoritos;
+    private void actualizarEstadoVistaFavoritos() {
+        if (btnVolverFavoritos == null) {
+            btnVolverFavoritos = findViewById(R.id.btnVolverFavoritos);
+            if (btnVolverFavoritos != null) {
+                btnVolverFavoritos.setOnClickListener(v -> salirDeFavoritos());
+            }
+        }
+
+        if (tvTituloDescubre != null) {
+            tvTituloDescubre.setText(soloFavoritos ? "Playas favoritas" : "Descubre playas");
+        }
+
+        if (btnVolverFavoritos != null) {
+            if (soloFavoritos) {
+                btnVolverFavoritos.setVisibility(View.VISIBLE);
+                btnVolverFavoritos.setAlpha(1f);
+            } else {
+                btnVolverFavoritos.setAlpha(0f);
+                btnVolverFavoritos.setVisibility(View.GONE);
+            }
+        }
+
+        if (btnIrFavoritos != null) {
+            if (soloFavoritos) {
+                btnIrFavoritos.setText("");
+                btnIrFavoritos.setCompoundDrawablePadding(0);
+                btnIrFavoritos.setCompoundDrawablesWithIntrinsicBounds(
+                        R.drawable.ic_flecha_atras, 0, 0, 0
+                );
+                btnIrFavoritos.setTextColor(COLOR_AZUL_CELESTE_SUAVE);
+                btnIrFavoritos.setContentDescription("Volver a todas las playas");
+            } else {
+                int paddingPx = (int) (4 * getResources().getDisplayMetrics().density);
+                btnIrFavoritos.setText("Favoritos");
+                btnIrFavoritos.setCompoundDrawablePadding(paddingPx);
+                btnIrFavoritos.setCompoundDrawablesWithIntrinsicBounds(
+                        android.R.drawable.btn_star_big_on, 0, 0, 0
+                );
+                btnIrFavoritos.setTextColor(Color.WHITE);
+                btnIrFavoritos.setContentDescription("Favoritos");
+            }
+        }
+    }
+
+    private void aplicarFiltros() {
+        String consulta = etBuscarPlayas != null && etBuscarPlayas.getText() != null
+                ? etBuscarPlayas.getText().toString()
+                : "";
+        String textoNormalizado = normalizarTexto(consulta).trim();
+        List<Playa> filtradas = new ArrayList<>();
+
+        for (Playa playa : listaCompletaPlayas) {
+            if (soloFavoritos && !playa.isFavorita()) {
+                continue;
+            }
+
+            String nombre = normalizarTexto(playa.getNombre());
+            String ubicacion = normalizarTexto(playa.getUbicacion());
+            boolean coincideTexto = textoNormalizado.isEmpty()
+                    || nombre.contains(textoNormalizado)
+                    || ubicacion.contains(textoNormalizado);
+
+            if (coincideTexto) {
+                filtradas.add(playa);
+            }
+        }
+
+        if (adaptador != null) {
+            adaptador.actualizarLista(filtradas);
+        }
+    }
+
+    private String normalizarTexto(String texto) {
+        if (texto == null) return "";
+        // Implementado para ignorar tildes y mayúsculas al buscar por nombre o ubicación
+        String sinTildes = Normalizer.normalize(texto, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        return sinTildes.toLowerCase(Locale.ROOT);
+    }
+}
