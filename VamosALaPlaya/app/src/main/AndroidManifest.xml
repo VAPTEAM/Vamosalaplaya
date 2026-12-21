@@ -3,8 +3,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permiso necesario para realizar peticiones de red (APIs, mapas, autenticación, etc.) -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Configuración general de la aplicación -->
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -15,6 +17,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VamosALaPlaya">
 
+        <!-- Actividad principal de entrada: se muestra al abrir la app desde el lanzador -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -25,39 +28,53 @@
             </intent-filter>
         </activity>
 
+        <!-- Pantalla de inicio de sesión -->
         <activity
             android:name=".feature.auth.PantallaInicioSesion"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Pantalla de registro para crear una nueva cuenta -->
         <activity
             android:name=".feature.auth.PantallaCrearCuenta"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Menú principal de playas -->
         <activity
             android:name=".feature.playas.MainPlayasActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+
+
+        <!-- Pantalla de detalle de una playa seleccionada -->
 
         <activity
             android:name=".feature.playas.DetallePlayaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+
+
+        <!-- Pantalla con la lista de playas marcadas como favoritas -->
+
         <activity
             android:name=".feature.favoritos.FavoritosActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Pantalla de ajustes de la aplicación -->
         <activity
             android:name=".feature.ajustes.AjustesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
+        
+        <!-- Pantalla del perfil de usuario -->
         <activity
             android:name=".feature.ajustes.PerfilActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        
     </application>
 </manifest>

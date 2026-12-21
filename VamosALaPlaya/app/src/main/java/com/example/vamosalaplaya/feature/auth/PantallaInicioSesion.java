@@ -45,8 +45,8 @@ public class PantallaInicioSesion extends AppCompatActivity {
 
 
         /**
-         * Inicializamos SharedPreferences.
-         * SharedPreferences --> Una clase que nos permite almacenar datos dentro del dispositivo mediante pares de clave-valor.
+- Inicializamos SharedPreferences.
+- SharedPreferences --> Una clase que nos permite almacenar datos dentro del dispositivo mediante pares de clave-valor.
          */
         sharedPreferences = getSharedPreferences(PREFS_NOMBRE, Context.MODE_PRIVATE);
 
@@ -69,7 +69,7 @@ public class PantallaInicioSesion extends AppCompatActivity {
     }
 
     /**
-     * Metodo para cargar los datos guardados en SharedPreferences.
+- Metodo para cargar los datos guardados en SharedPreferences.
      */
     private void cargarDatosGuardados() {
         boolean recordar = sharedPreferences.getBoolean(KEY_RECORDAR_CUENTA, false);
@@ -84,7 +84,7 @@ public class PantallaInicioSesion extends AppCompatActivity {
     }
 
     /**
-     * Metodo para manejar el inicio de sesión.
+- Metodo para manejar el inicio de sesión.
      */
     private void iniciarSesion() {
         String correo = etCorreo.getText().toString().trim();
@@ -122,9 +122,9 @@ public class PantallaInicioSesion extends AppCompatActivity {
     }
 
     /**
-     * Metodo auxiliar para gestionar los saltos entre pantallas
-     * @param destino Clase de la Activity destino
-     * @param cerrarActual true si queremos evitar que el usuario vuelva al login pulsando "Atrás"
+- Metodo auxiliar para gestionar los saltos entre pantallas
+- @param destino Clase de la Activity destino
+- @param cerrarActual true si queremos evitar que el usuario vuelva al login pulsando "Atrás"
      */
     private void irAPantalla(Class<?> destino, boolean cerrarActual) {
         Intent intent = new Intent(PantallaInicioSesion.this, destino);

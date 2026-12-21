@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
+import com.example.vamosalaplaya.feature.ajustes.AjustesActivity;
 import com.example.vamosalaplaya.feature.auth.PantallaInicioSesion;
 
 public class MainActivity extends AppCompatActivity {
@@ -28,10 +29,10 @@ public class MainActivity extends AppCompatActivity {
     private final Handler handlerCarrusel = new Handler(Looper.getMainLooper()); // Programador de tareas para el carrusel que cambiará la imagen cada 5 segundos
 
     /**
-     * Esta tarea se ejecutará en el hilo principal. Cada vez que toque cambiar de imagen ocurren tres cosas:
-     * - Se avanza al siguiente índice y al final del array el módulo % hace que el índice vuelva automáticamente a 0 para que el carrusel realice un bucle.
-     * - Luego se actualiza la imagen en el ImageView con la nueva imagen correspondiente.
-     * - Finalmente, el programa Runnable() vuelve a ejecutarse cada 5 segundos indicado en INTERVALO_CARRUSEL_MS.
+- Esta tarea se ejecutará en el hilo principal. Cada vez que toque cambiar de imagen ocurren tres cosas:
+- - Se avanza al siguiente índice y al final del array el módulo % hace que el índice vuelva automáticamente a 0 para que el carrusel realice un bucle.
+- - Luego se actualiza la imagen en el ImageView con la nueva imagen correspondiente.
+- - Finalmente, el programa Runnable() vuelve a ejecutarse cada 5 segundos indicado en INTERVALO_CARRUSEL_MS.
      */
     private final Runnable runnableCarrusel = new Runnable() {
         @Override
@@ -68,6 +69,13 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        Button btn_Ajustes = findViewById(R.id.btn_Ajustes);
+
+        btn_Ajustes.setOnClickListener(v -> {
+            Intent ajustesItent = new Intent(MainActivity.this, AjustesActivity.class);
+            startActivity(ajustesItent);
+        });
     }
 
     @Override
@@ -83,8 +91,5 @@ public class MainActivity extends AppCompatActivity {
         super.onPause();
         // Detenemos el temporizador cuando la pantalla no está visible
         handlerCarrusel.removeCallbacks(runnableCarrusel);
-
-        // Detenemos la animación de la imagen
-        ivPlaya.animate().cancel();
     }
 }

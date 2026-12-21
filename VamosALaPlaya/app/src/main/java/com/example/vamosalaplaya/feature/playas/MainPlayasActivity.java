@@ -7,8 +7,10 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
+import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,7 +25,6 @@ import com.example.vamosalaplaya.data.model.Playa;
 import com.example.vamosalaplaya.data.repository.FavoritosManager;
 import com.example.vamosalaplaya.feature.ajustes.AjustesActivity;
 import com.example.vamosalaplaya.feature.ajustes.PerfilActivity;
-import com.example.vamosalaplaya.feature.playas.DetallePlayaActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -34,10 +35,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-
 public class MainPlayasActivity extends AppCompatActivity {
 
     private static final String TAG = "SupabasePlayas";
+    private static final int COLOR_AZUL_CELESTE_SUAVE = Color.parseColor("#7DD3FC");
 
     private final List<Playa> listaCompletaPlayas = new ArrayList<>();
     private PlayaAdapter adaptador;
@@ -45,6 +46,7 @@ public class MainPlayasActivity extends AppCompatActivity {
     private EditText etBuscarPlayas;
     private TextView tvTituloDescubre;
     private TextView btnIrFavoritos;
+    private ImageButton btnVolverFavoritos;
     private boolean soloFavoritos = false;
 
     @Override
@@ -66,7 +68,7 @@ public class MainPlayasActivity extends AppCompatActivity {
         this.adaptador = new PlayaAdapter(new ArrayList<>(), this::abrirDetallePlaya);
         rvPlayas.setAdapter(this.adaptador);
 
-        //Modificar el color del toolbar de nuestro movil para cunado el fondo sea blanco que los iconos del movil sean oscuros
+        // Modificar el color del toolbar de nuestro movil para cuando el fondo sea blanco que los iconos del movil sean oscuros
         android.view.Window window = getWindow();
         androidx.core.view.WindowInsetsControllerCompat controller =
                 androidx.core.view.WindowCompat.getInsetsController(window, window.getDecorView());
@@ -74,7 +76,7 @@ public class MainPlayasActivity extends AppCompatActivity {
             controller.setAppearanceLightStatusBars(true);
         }
 
-        //Metodos
+        // Métodos
         prepararAperturaTeclado();
         configurarBuscador();
         configurarFavoritos();
@@ -226,7 +228,6 @@ public class MainPlayasActivity extends AppCompatActivity {
         });
     }
 
-    private static final int COLOR_AZUL_CELESTE_SUAVE = Color.parseColor("#7DD3FC");
     /**
      * Configura la acción al pulsar el botón de Ajustes en la barra inferior,
      * abriendo la pantalla {@link AjustesActivity} mediante un {@link Intent}.
@@ -241,7 +242,7 @@ public class MainPlayasActivity extends AppCompatActivity {
         }
     }
 
-    //Para viajar al ajuste de perfil cunado cliquemos en el icono de perfil del mainActivityPlayas
+    // Para viajar al ajuste de perfil cuando cliquemos en el icono de perfil del MainPlayasActivity
     private void configurarPerfil() {
         ImageView ivPerfil = findViewById(R.id.ivPerfil);
         if (ivPerfil != null) {
@@ -252,16 +253,36 @@ public class MainPlayasActivity extends AppCompatActivity {
         }
     }
 
+    private void salirDeFavoritos() {
+        soloFavoritos = false;
+        actualizarEstadoVistaFavoritos();
+        aplicarFiltros();
+    }
+
     /**
      * Actualiza el encabezado y la apariencia de {@code btnIrFavoritos} según el estado
-     * de {@code soloFavoritos}:
-     * - Activo: muestra "Playas favoritas" y sustituye el texto/estrella por la flecha
-     *   de retroceso ({@code ic_flecha_atras}) teñida en blanco para salir del filtro.
-     * - Inactivo: restaura "Descubre playas" y el botón "Favoritos" con su estrella.
+     * de {@code soloFavoritos}.
      */
     private void actualizarEstadoVistaFavoritos() {
+        if (btnVolverFavoritos == null) {
+            btnVolverFavoritos = findViewById(R.id.btnVolverFavoritos);
+            if (btnVolverFavoritos != null) {
+                btnVolverFavoritos.setOnClickListener(v -> salirDeFavoritos());
+            }
+        }
+
         if (tvTituloDescubre != null) {
             tvTituloDescubre.setText(soloFavoritos ? "Playas favoritas" : "Descubre playas");
+        }
+
+        if (btnVolverFavoritos != null) {
+            if (soloFavoritos) {
+                btnVolverFavoritos.setVisibility(View.VISIBLE);
+                btnVolverFavoritos.setAlpha(1f);
+            } else {
+                btnVolverFavoritos.setAlpha(0f);
+                btnVolverFavoritos.setVisibility(View.GONE);
+            }
         }
 
         if (btnIrFavoritos != null) {
