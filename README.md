@@ -46,4 +46,8 @@ Implementaciones del MENÚ PRINCIPAL:
 
 =======
 Implementaciónes de AJUSTES:
-Encontramos 
+Encontramos 4 archivos, 2 xml y 2 java:
+  - activity_ajustes.xml: layout de la pantalla principal de los ajustes. En esta pantalla aparecen las distintas opciones que modificarán la aplicación.
+  - activity_perfil.xml: layout de la pantalla para modificar características del perfil
+  - Ajustes.java: clase que contiene las funcionalidades de activity_ajustes.xml
+  - perfilActivity.java: clase que contiene las funcionalidades de activity_perfil.xml
