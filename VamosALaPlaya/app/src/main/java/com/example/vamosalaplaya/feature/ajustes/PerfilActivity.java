@@ -1,4 +1,4 @@
-package com.example.vamosalaplaya.features.ajustes;
+package com.example.vamosalaplaya.feature.ajustes;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -29,7 +29,7 @@ public class PerfilActivity extends AppCompatActivity {
 
 
         btn_atras_ajustes.setOnClickListener(v->{
-            Intent ajustesBackIntent= new Intent(perfilActivity.this, Ajustes.class);
+            Intent ajustesBackIntent= new Intent(PerfilActivity.this, AjustesActivity.class);
             startActivity(ajustesBackIntent);
         });
     }

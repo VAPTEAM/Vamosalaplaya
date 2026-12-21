@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="#0B314F"
 
-    tools:context=".ajustes.Ajustes">
+    tools:context=".feature.ajustes.AjustesActivity">
 
     <TextView
         android:id="@+id/TVAjustes"

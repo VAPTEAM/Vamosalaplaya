@@ -4,6 +4,7 @@ import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import com.example.vamosalaplaya.R;
 
 /**
  * Esta clase sirve únicamente para generar un evento sobre el icono "ic_ojo_tachado" de los campos de contraseñas en pantalla_inicio_sesion.xml y pantalla_crear_cuenta.xml.
