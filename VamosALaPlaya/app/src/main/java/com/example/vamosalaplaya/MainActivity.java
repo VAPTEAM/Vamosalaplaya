@@ -8,7 +8,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.vamosalaplaya.ajustes.Ajustes;
+import com.example.vamosalaplaya.feature.ajustes.AjustesActivity;
+import com.example.vamosalaplaya.feature.auth.PantallaInicioSesion;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -72,7 +73,7 @@ public class MainActivity extends AppCompatActivity {
         Button btn_Ajustes = findViewById(R.id.btn_Ajustes);
 
         btn_Ajustes.setOnClickListener(v -> {
-            Intent ajustesItent= new Intent(MainActivity.this, Ajustes.class);
+            Intent ajustesItent= new Intent(MainActivity.this, AjustesActivity.class);
             startActivity(ajustesItent);
         });
     }

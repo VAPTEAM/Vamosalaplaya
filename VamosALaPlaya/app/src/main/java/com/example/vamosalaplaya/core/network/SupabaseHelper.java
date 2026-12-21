@@ -3,7 +3,6 @@ package com.example.vamosalaplaya.core.network;
 import android.app.Activity;
 import android.util.Log;
 
-import com.example.vamosalaplaya.utils.network.SupabaseConfig;
 
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;

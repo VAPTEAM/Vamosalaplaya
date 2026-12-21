@@ -12,8 +12,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.vamosalaplaya.R;
-import com.example.vamosalaplaya.utils.FavoritosManager;
-import com.example.vamosalaplaya.utils.network.SupabaseConfig;
+import com.example.vamosalaplaya.core.network.SupabaseConfig;
+import com.example.vamosalaplaya.data.repository.FavoritosManager;
 
 import org.json.JSONArray;
 import org.json.JSONException;

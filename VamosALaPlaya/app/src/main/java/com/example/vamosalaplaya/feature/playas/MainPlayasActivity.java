@@ -18,11 +18,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.vamosalaplaya.Menu.DetallePlayaActivity;
 import com.example.vamosalaplaya.R;
-import com.example.vamosalaplaya.adapters.PlayaAdapter;
-import com.example.vamosalaplaya.models.Playa;
-import com.example.vamosalaplaya.utils.network.SupabaseHelper;
+import com.example.vamosalaplaya.core.network.SupabaseHelper;
+import com.example.vamosalaplaya.data.model.Playa;
+import com.example.vamosalaplaya.feature.playas.DetallePlayaActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
