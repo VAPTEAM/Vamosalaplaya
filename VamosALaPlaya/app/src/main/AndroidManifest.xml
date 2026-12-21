@@ -30,43 +30,43 @@
 
         <!-- Pantalla de inicio de sesión -->
         <activity
-            android:name=".PantallaInicioSesion"
+            android:name=".auth.PantallaInicioSesion"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Pantalla de registro para crear una nueva cuenta -->
         <activity
-            android:name=".PantallaCrearCuenta"
+            android:name=".auth.PantallaCrearCuenta"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Menú principal de playas -->
         <activity
-            android:name="com.example.vamosalaplaya.utils.MainPlayasActivity"
+            android:name="com.example.vamosalaplaya.playas.MainPlayasActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Pantalla de detalle de una playa seleccionada -->
         <activity
-            android:name="com.example.vamosalaplaya.Menu.DetallePlayaActivity"
+            android:name="com.example.vamosalaplaya.playas.DetallePlayaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Pantalla con la lista de playas marcadas como favoritas -->
         <activity
-            android:name="com.example.vamosalaplaya.Menu.FavoritosActivity"
+            android:name="com.example.vamosalaplaya.favoritos.FavoritosActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Pantalla de ajustes de la aplicación -->
         <activity
-            android:name=".ajustes.Ajustes"
+            android:name=".ajustes.AjustesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         
         <!-- Pantalla del perfil de usuario -->
         <activity
-            android:name=".ajustes.perfilActivity"
+            android:name=".ajustes.PerfilActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         
