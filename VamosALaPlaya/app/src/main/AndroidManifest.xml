@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,8 +13,9 @@
         android:roundIcon="@drawable/ic_vamosalaplayalogo"
         android:supportsRtl="true"
         android:theme="@style/Theme.VamosALaPlaya">
+
         <activity
-            android:name=".MainActivity"
+            android:name="com.example.vamosalaplaya.utils.MainPlayasActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,6 +26,18 @@
         </activity>
 
         <activity
+            android:name="com.example.vamosalaplaya.Menu.DetallePlayaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.example.vamosalaplaya.Menu.FavoritosActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+
             android:name=".ajustes.Ajustes"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

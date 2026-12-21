@@ -12,6 +12,7 @@ import com.example.vamosalaplaya.ajustes.Ajustes;
 
 public class MainActivity extends AppCompatActivity {
 
+
     public static final long INTERVALO_CARRUSEL_MS = 5000L; // 5 segundos
     private ImageView ivPlaya; // Elemento ImageView que relacionaremos con el elemento de activity_main.xml
     private Button btnEmpiezaAhora; // Elemento Button que relacionaremos con el elemento de activity_main.xml
