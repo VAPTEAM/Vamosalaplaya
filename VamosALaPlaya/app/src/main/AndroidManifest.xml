@@ -23,6 +23,16 @@
         </activity>
 
         <activity
+            android:name=".ajustes.Ajustes"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ajustes.perfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+
+        <activity
             android:name=".PantallaInicioSesion"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -34,6 +44,7 @@
 
         <activity
             android:name=".MainPlayasActivity"
+
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
