@@ -46,13 +46,19 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+
+
         <!-- Pantalla de detalle de una playa seleccionada -->
+
         <activity
             android:name=".feature.playas.DetallePlayaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+
+
         <!-- Pantalla con la lista de playas marcadas como favoritas -->
+
         <activity
             android:name=".feature.favoritos.FavoritosActivity"
             android:exported="false"

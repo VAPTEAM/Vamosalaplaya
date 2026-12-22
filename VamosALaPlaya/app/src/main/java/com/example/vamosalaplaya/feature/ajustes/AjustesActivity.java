@@ -12,8 +12,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.vamosalaplaya.MainActivity;
 import com.example.vamosalaplaya.R;
+import com.example.vamosalaplaya.feature.playas.MainPlayasActivity;
 
 public class AjustesActivity extends AppCompatActivity {
 
@@ -39,7 +39,7 @@ public class AjustesActivity extends AppCompatActivity {
 
 
         btn_Atras_Main.setOnClickListener(v ->{
-            Intent itent_Main= new Intent(AjustesActivity.this, MainActivity.class);
+            Intent itent_Main= new Intent(AjustesActivity.this, MainPlayasActivity.class);
             startActivity(itent_Main);
         });
 

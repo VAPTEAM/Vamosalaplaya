@@ -11,6 +11,7 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,7 +22,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.vamosalaplaya.R;
 import com.example.vamosalaplaya.core.network.SupabaseHelper;
 import com.example.vamosalaplaya.data.model.Playa;
-import com.example.vamosalaplaya.feature.playas.DetallePlayaActivity;
+import com.example.vamosalaplaya.data.repository.FavoritosManager;
+import com.example.vamosalaplaya.feature.ajustes.AjustesActivity;
+import com.example.vamosalaplaya.feature.ajustes.PerfilActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -35,6 +38,7 @@ import java.util.Locale;
 public class MainPlayasActivity extends AppCompatActivity {
 
     private static final String TAG = "SupabasePlayas";
+    private static final int COLOR_AZUL_CELESTE_SUAVE = Color.parseColor("#7DD3FC");
 
     private final List<Playa> listaCompletaPlayas = new ArrayList<>();
     private PlayaAdapter adaptador;
@@ -42,6 +46,7 @@ public class MainPlayasActivity extends AppCompatActivity {
     private EditText etBuscarPlayas;
     private TextView tvTituloDescubre;
     private TextView btnIrFavoritos;
+    private ImageButton btnVolverFavoritos;
     private boolean soloFavoritos = false;
 
     @Override
@@ -63,10 +68,21 @@ public class MainPlayasActivity extends AppCompatActivity {
         this.adaptador = new PlayaAdapter(new ArrayList<>(), this::abrirDetallePlaya);
         rvPlayas.setAdapter(this.adaptador);
 
+        // Modificar el color del toolbar de nuestro movil para cuando el fondo sea blanco que los iconos del movil sean oscuros
+        android.view.Window window = getWindow();
+        androidx.core.view.WindowInsetsControllerCompat controller =
+                androidx.core.view.WindowCompat.getInsetsController(window, window.getDecorView());
+        if (controller != null) {
+            controller.setAppearanceLightStatusBars(true);
+        }
+
+        // Métodos
         prepararAperturaTeclado();
         configurarBuscador();
         configurarFavoritos();
+        configurarAjustes();
         cargarPlayasDesdeSupabase();
+        configurarPerfil();
     }
 
     @Override
@@ -212,14 +228,41 @@ public class MainPlayasActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Configura la acción al pulsar el botón de Ajustes en la barra inferior,
+     * abriendo la pantalla {@link AjustesActivity} mediante un {@link Intent}.
+     */
+    private void configurarAjustes() {
+        TextView btnIrAjustes = findViewById(R.id.btnIrAjustes);
+        if (btnIrAjustes != null) {
+            btnIrAjustes.setOnClickListener(v -> {
+                Intent intent = new Intent(MainPlayasActivity.this, AjustesActivity.class);
+                startActivity(intent);
+            });
+        }
+    }
+
+    // Para viajar al ajuste de perfil cuando cliquemos en el icono de perfil del MainPlayasActivity
+    private void configurarPerfil() {
+        ImageView ivPerfil = findViewById(R.id.ivPerfil);
+        if (ivPerfil != null) {
+            ivPerfil.setOnClickListener(v -> {
+                Intent intent = new Intent(MainPlayasActivity.this, PerfilActivity.class);
+                startActivity(intent);
+            });
+        }
+    }
+
     private void salirDeFavoritos() {
         soloFavoritos = false;
         actualizarEstadoVistaFavoritos();
         aplicarFiltros();
     }
 
-    private static final int COLOR_AZUL_CELESTE_SUAVE = Color.parseColor("#7DD3FC");
-    private ImageButton btnVolverFavoritos;
+    /**
+     * Actualiza el encabezado y la apariencia de {@code btnIrFavoritos} según el estado
+     * de {@code soloFavoritos}.
+     */
     private void actualizarEstadoVistaFavoritos() {
         if (btnVolverFavoritos == null) {
             btnVolverFavoritos = findViewById(R.id.btnVolverFavoritos);
@@ -246,8 +289,22 @@ public class MainPlayasActivity extends AppCompatActivity {
             if (soloFavoritos) {
                 btnIrFavoritos.setText("");
                 btnIrFavoritos.setCompoundDrawablePadding(0);
-                btnIrFavoritos.setCompoundDrawablesWithIntrinsicBounds(
-                        R.drawable.ic_flecha_atras, 0, 0, 0
+
+                // Se ajusta el tamaño del drawable manualmente porque setCompoundDrawablesWithIntrinsicBounds
+                // usaría su tamaño base (24dp) en lugar de igualarlo al icono de Ajustes.
+                android.graphics.drawable.Drawable flecha =
+                        androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_flecha_atras);
+                if (flecha != null) {
+                    int sizePx = obtenerTamanoIconoAjustesPx();
+                    flecha.setBounds(0, 0, sizePx, sizePx);
+                    btnIrFavoritos.setCompoundDrawables(flecha, null, null, null);
+                }
+
+                // Se aplica tinte blanco porque ic_flecha_atras usa trazo oscuro (#0B314F)
+                // sobre una barra inferior del mismo color.
+                androidx.core.widget.TextViewCompat.setCompoundDrawableTintList(
+                        btnIrFavoritos,
+                        android.content.res.ColorStateList.valueOf(Color.WHITE)
                 );
                 btnIrFavoritos.setTextColor(COLOR_AZUL_CELESTE_SUAVE);
                 btnIrFavoritos.setContentDescription("Volver a todas las playas");
@@ -258,10 +315,29 @@ public class MainPlayasActivity extends AppCompatActivity {
                 btnIrFavoritos.setCompoundDrawablesWithIntrinsicBounds(
                         android.R.drawable.btn_star_big_on, 0, 0, 0
                 );
+                androidx.core.widget.TextViewCompat.setCompoundDrawableTintList(
+                        btnIrFavoritos,
+                        android.content.res.ColorStateList.valueOf(Color.WHITE)
+                );
                 btnIrFavoritos.setTextColor(Color.WHITE);
                 btnIrFavoritos.setContentDescription("Favoritos");
             }
         }
+    }
+
+    /**
+     * Obtiene en píxeles el ancho actual del drawable inicial de {@code btnIrAjustes}
+     * para igualar el tamaño visual de la flecha; si aún no tiene bounds, usa 28dp como respaldo.
+     */
+    private int obtenerTamanoIconoAjustesPx() {
+        TextView btnAjustes = findViewById(R.id.btnIrAjustes);
+        if (btnAjustes != null) {
+            android.graphics.drawable.Drawable[] drawables = btnAjustes.getCompoundDrawables();
+            if (drawables[0] != null && drawables[0].getBounds().width() > 0) {
+                return drawables[0].getBounds().width();
+            }
+        }
+        return Math.round(28 * getResources().getDisplayMetrics().density);
     }
 
     private void aplicarFiltros() {
