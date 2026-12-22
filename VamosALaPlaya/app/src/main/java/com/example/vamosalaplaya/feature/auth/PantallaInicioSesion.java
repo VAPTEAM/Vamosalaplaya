@@ -13,6 +13,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
+import com.example.vamosalaplaya.R;
+import com.example.vamosalaplaya.core.ui.AsistenteVisibilidadContrasenia;
 import com.example.vamosalaplaya.feature.playas.MainPlayasActivity;
 
 public class PantallaInicioSesion extends AppCompatActivity {

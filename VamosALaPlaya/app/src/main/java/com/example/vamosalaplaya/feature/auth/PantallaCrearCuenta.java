@@ -12,6 +12,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.vamosalaplaya.R;
+import com.example.vamosalaplaya.core.ui.AsistenteVisibilidadContrasenia;
+
 public class PantallaCrearCuenta extends AppCompatActivity {
 
     // Archivo SharedPreferences temporal para usuarios registrados localmente en la APP
